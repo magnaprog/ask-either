@@ -46,7 +46,7 @@ Tested on Ubuntu 24.04 with Claude Code 2.1.358.
 | To do this | Do this |
 |---|---|
 | Switch model and effort | `/model`, then `s` for this session or Enter to save it as the default for every new chat |
-| Compact | `/compact`; the selected model does it |
+| Compact | `/compact`; the selected model does it, GPT in up to 7,000 words |
 | Change to another ChatGPT account | `/gpt login other` |
 | See or limit what it uses | [ChatGPT's usage page](https://chatgpt.com/settings/usage) |
 

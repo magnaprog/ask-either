@@ -312,6 +312,15 @@ def menu(rows):
 # --- one request ---------------------------------------------------------------------------------------------------
 
 IDENTITY = "You are a GPT model, made by OpenAI. You work in Claude Code, Anthropic's coding tool, in place of Claude."
+# Answers break off after 15 minutes, and OpenAI takes no max_output_tokens from an app that uses a plan. Without this,
+# each summary repeats the one before it and adds to it, until it is too long to be finished in time.
+BRIEF = (
+    "Use up to 7,000 words, but no more, any earlier summary included. A longer summary is cut off and lost, and the work "
+    "stops. Be detailed about what the work still needs: every instruction and limit from the user that still applies, "
+    "the work in progress, what is left to do, decisions with their reasons, and the facts, paths and numbers behind "
+    "them. Shorten finished work and old output, and say nothing twice. Do not copy an earlier summary as a whole; the "
+    "transcript keeps its details."
+)
 
 
 def short(name):
@@ -443,6 +452,8 @@ def translate(body, kept, summary=False):
             items.append({"type": "function_call_output", "call_id": block["tool_use_id"], "output": output})
             if found:
                 items.append(offered(found))
+    if summary:
+        items.append(said("developer", parts(BRIEF)))
     request = {
         "model": body["model"], "input": items, "store": False, "stream": True,
         "reasoning": {"effort": (body.get("output_config") or {}).get("effort", "medium")},

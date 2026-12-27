@@ -252,8 +252,9 @@ def check_turn():
     script.append(done(text("Done.")))
     ask([HI, {"role": "assistant", "content": turn}, user(result)], compact=True)
     kinds = [item["type"] for item in asked[-1][1]["input"]]
-    assert kinds[2:] == ["message", "message", "function_call", "function_call_output", "additional_tools"], kinds
+    assert kinds[2:] == ["message", "message", "function_call", "function_call_output", "additional_tools", "message"], kinds
     assert asked[-1][1]["tool_choice"] == "none"
+    assert asked[-1][1]["input"][-1] == gpt.said("developer", gpt.parts(gpt.BRIEF)), "a summary has to end in time"
 
     script.append(done(text("Whole.")))
     assert ask([HI], stream=False)[1]["content"] == [{"type": "text", "text": "Whole."}]
