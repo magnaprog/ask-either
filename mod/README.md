@@ -50,7 +50,9 @@ Tested on Ubuntu 24.04 with Claude Code 2.1.358.
 | Change to another ChatGPT account | `/gpt login other` |
 | See or limit what it uses | [ChatGPT's usage page](https://chatgpt.com/settings/usage) |
 
-Subagents use the chat's model too, unless they have one of their own.
+Subagents use the chat's model unless they have one of their own. For GPT chats, Ask Either uses
+`gpt-6-luna` at low effort for `WebSearch` and the built-in `web-fetch` agent. This sends the search
+query or the agent's task and page contents to OpenAI. An explicit agent model takes precedence.
 
 If you set a limit for Ask Either in ChatGPT, set it again after `/gpt login other`.
 
@@ -105,8 +107,9 @@ Claude Code -> gpt.py, on a private socket -> api.openai.com     (only for GPT m
   [needs a check](https://code.claude.com/docs/en/auto-mode-classifier-billing) that only comes
   with Claude's answers. Once GPT has done something in a window, it then asks you about every such
   action there, Claude's too, or refuses it. A new window has the check again.
-- Claude Code still uses a small Claude model for things such as titles and the web, and that
-  counts against your Claude plan.
+- Titles and other Claude calls still count against your Claude plan. If Claude Code assigns a search
+  to Haiku, the mod switches it to Luna only when the request identifies a GPT tool call in a GPT chat.
+  Otherwise the search stays with Claude. Direct `WebFetch` calls can also still use Claude.
 - GPT's thinking is not shown, and the dollar amounts that Claude Code shows for it are not what
   you pay.
 - An update of Claude Code or a change at OpenAI can break this. Then update the mod. If that does
@@ -116,6 +119,7 @@ Claude Code -> gpt.py, on a private socket -> api.openai.com     (only for GPT m
 
 `python3 tests/test_gpt.py` in the repository checks the mod with a stand-in for OpenAI. It
 changes nothing outside a temporary folder and uses nothing of your plan.
+`node tests/test_search.mjs` (Node 24) checks the web routing hooks offline.
 
 ## License
 
